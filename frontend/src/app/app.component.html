@@ -1,0 +1,50 @@
+<header class="nav">
+  <a routerLink="/" class="brand">Teranga<span>Trans</span></a>
+  <nav>
+    @if (auth.token()) {
+      @if (auth.user()?.role === 'admin') {
+        <a routerLink="/compte" routerLinkActive="active">Mon compte</a>
+        <a routerLink="/admin" routerLinkActive="active">Administration</a>
+        <a routerLink="/transporteurs" routerLinkActive="active">Transporteurs</a>
+        <a routerLink="/commandes" routerLinkActive="active">Commandes</a>
+        <a routerLink="/rendez-vous" routerLinkActive="active">Rendez-vous</a>
+        <a routerLink="/suivi" routerLinkActive="active">Suivi</a>
+      } @else if (auth.user()?.role === 'carrier') {
+        <a routerLink="/compte" routerLinkActive="active">Mon compte</a>
+        <a routerLink="/transporteur" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+          >Espace transporteur</a
+        >
+        <a routerLink="/transporteur/commandes" routerLinkActive="active">Mes commandes GP</a>
+        <a routerLink="/transporteur/profil" routerLinkActive="active">Profil GP</a>
+        <a routerLink="/transporteurs" routerLinkActive="active">Annuaire</a>
+        <a routerLink="/suivi" routerLinkActive="active">Suivi</a>
+      } @else {
+        <a routerLink="/compte" routerLinkActive="active">Mon compte</a>
+        <a routerLink="/transporteurs" routerLinkActive="active">Transporteurs</a>
+        <a routerLink="/commandes" routerLinkActive="active">Commandes</a>
+        <a routerLink="/rendez-vous" routerLinkActive="active">Rendez-vous</a>
+        <a routerLink="/suivi" routerLinkActive="active">Suivi</a>
+      }
+      <span class="user">{{ auth.user()?.name }}</span>
+      <span class="role-pill">{{ auth.user()?.role }}</span>
+      <button type="button" class="ghost" (click)="logout()">Déconnexion</button>
+    } @else {
+      <a routerLink="/connexion" routerLinkActive="active">Connexion</a>
+      <a routerLink="/inscription" routerLinkActive="active">Inscription</a>
+    }
+  </nav>
+</header>
+@if (showAccessRefused()) {
+  <div class="access-banner" role="status">
+    <p>
+      <strong>Accès refusé.</strong>
+      Votre compte n’a pas les droits pour cette page (ex. l’espace <strong>admin</strong> nécessite le rôle
+      «&nbsp;admin&nbsp;»). Déconnectez-vous et connectez-vous avec un compte autorisé — en dev, utilisez le
+      compte créé au démarrage API (<code>admin{{ '@' }}terangatrans.local</code> si le bootstrap l’a généré).
+    </p>
+    <button type="button" class="access-dismiss" (click)="dismissAccessBanner()">Fermer</button>
+  </div>
+}
+<main>
+  <router-outlet />
+</main>

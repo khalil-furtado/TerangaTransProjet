@@ -1,0 +1,45 @@
+@use './styles/home-page' as *;
+
+:root {  --green: #1d9e75;
+  --green-dark: #0f6e56;
+  --green-mid: #9fe1cb;
+  --green-light: #e1f5ee;
+  --amber: #ba7517;
+  --amber-light: #faeeda;
+  --border: #d8ede6;
+  --card: #ffffff;
+  --muted: #8aa8a0;
+  --text: #1a2b25;
+  --text2: #4a6660;
+  --bg: #f8faf9;
+  --shadow: 0 2px 16px rgba(15, 110, 86, 0.08);
+  --shadow-lg: 0 8px 40px rgba(15, 110, 86, 0.14);
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}

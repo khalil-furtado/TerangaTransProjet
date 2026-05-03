@@ -1,0 +1,103 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.access-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: #fff4e6;
+  border-bottom: 1px solid #e8c99a;
+  color: #5c3d1a;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.access-banner p {
+  margin: 0;
+  flex: 1;
+}
+
+.access-dismiss {
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid #d4a574;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: #5c3d1a;
+}
+
+.brand {
+  font-family: var(--font-display, 'Outfit', system-ui, sans-serif);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--green);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.brand span {
+  color: #ba7517;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: #4a6660;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+}
+
+nav a.active {
+  background: #e1f5ee;
+  color: #0f6e56;
+}
+
+.user {
+  font-size: 0.85rem;
+  color: #4a6660;
+}
+
+.role-pill {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  background: #e8f5f0;
+  color: #0f6e56;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+main {
+  min-height: calc(100vh - 56px);
+  background: #f8faf9;
+}

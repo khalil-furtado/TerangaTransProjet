@@ -1,0 +1,7 @@
+# Racine — complète backend/ et frontend/.gitignore
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
